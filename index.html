@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaByte AI — We Automate. You Grow.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { 
+        sans: ['Inter','sans-serif'],
+        serif: ['Playfair Display','serif']
+      },
+      colors: {
+        dark: '#0c0c0e',
+        darker: '#070709',
+        card: '#141416',
+        accent: '#c9a96e',
+        accentLight: '#d4b87a',
+        accentDark: '#a88b4a',
+        cream: '#f5f0e8',
+        warmGray: '#9a9590',
+        charcoal: '#1a1a1c'
+      }
+    }
+  }
+}
+</script>
+<style>
+*{scroll-behavior:smooth}
+body{background:#0c0c0e;color:#f5f0e8;font-family:'Inter',sans-serif}
+.gradient-text{background:linear-gradient(135deg,#c9a96e 0%,#e8d5a3 50%,#c9a96e 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.glow{box-shadow:0 0 60px rgba(201,169,110,.12),0 0 120px rgba(201,169,110,.06)}
+.card-glow:hover{box-shadow:0 0 40px rgba(201,169,110,.08),0 0 80px rgba(201,169,110,.04)}
+.animate-pulse-slow{animation:pulse-slow 5s ease-in-out infinite}
+@keyframes pulse-slow{0%,100%{opacity:.3}50%{opacity:.7}}
+.reveal{opacity:0;transform:translateY(40px);transition:all 1s cubic-bezier(.16,1,.3,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+.stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.2s}.stagger-3{transition-delay:.3s}.stagger-4{transition-delay:.4s}.stagger-5{transition-delay:.5s}.stagger-6{transition-delay:.6s}
+.nav-blur{backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.hero-grid{background-image:linear-gradient(rgba(201,169,110,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.02) 1px,transparent 1px);background-size:80px 80px}
+.check-item{transition:all .4s cubic-bezier(.16,1,.3,1)}.check-item:hover{transform:translateX(8px);color:#f5f0e8}
+.service-card{transition:all .5s cubic-bezier(.16,1,.3,1);border:1px solid rgba(201,169,110,.06)}
+.service-card:hover{transform:translateY(-10px);border-color:rgba(201,169,110,.2)}
+.pricing-card{transition:all .5s cubic-bezier(.16,1,.3,1)}
+.pricing-card:hover{transform:scale(1.03)}
+.pricing-popular{position:relative;overflow:hidden;border:1px solid rgba(201,169,110,.25)}
+.pricing-popular::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:1px;background:linear-gradient(90deg,transparent,#c9a96e,transparent);animation:shimmer 4s infinite}
+@keyframes shimmer{0%{left:-100%}100%{left:100%}}
+.btn-primary{background:linear-gradient(135deg,#c9a96e,#a88b4a);transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .6s}
+.btn-primary:hover::before{left:100%}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 50px rgba(201,169,110,.35)}
+.btn-secondary{border:1px solid rgba(201,169,110,.2);transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden}
+.btn-secondary:hover{border-color:rgba(201,169,110,.5);background:rgba(201,169,110,.08);transform:translateY(-3px)}
+.stat-number{background:linear-gradient(135deg,#f5f0e8,#c9a96e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.testimonial-card{transition:all .5s cubic-bezier(.16,1,.3,1);border:1px solid rgba(201,169,110,.06)}
+.testimonial-card:hover{transform:translateY(-6px);border-color:rgba(201,169,110,.15)}
+.process-step{position:relative}
+.process-step::after{content:'';position:absolute;top:40px;right:-50%;width:100%;height:1px;background:linear-gradient(90deg,rgba(201,169,110,.2),transparent)}
+.process-step:last-child::after{display:none}
+@media(max-width:768px){.process-step::after{display:none}}
+.mobile-menu{transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1)}.mobile-menu.open{transform:translateX(0)}
+.line-clamp-3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.divider{width:60px;height:2px;background:linear-gradient(90deg,#c9a96e,transparent)}
+</style>
+</head>
+<body class="antialiased">
+
+<nav class="fixed top-0 left-0 right-0 z-50 nav-blur bg-dark/90 border-b border-white/[0.04]">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="flex items-center justify-between h-20">
+<a href="#" class="flex items-center gap-3 group" target="_blank">
+<div class="w-9 h-9 rounded-lg bg-gradient-to-br from-accent to-accentDark flex items-center justify-center transition-transform group-hover:scale-110 overflow-hidden">
+<svg viewBox="0 0 40 40" class="w-6 h-6" fill="none">
+<defs>
+<linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" style="stop-color:#0c0c0e"/>
+<stop offset="100%" style="stop-color:#1a1a1c"/>
+</linearGradient>
+</defs>
+<path d="M12 8v24h4V14l8 18h4V8h-4v18L16 8h-4z" fill="url(#logoGrad)"/>
+</svg>
+</div>
+<span class="text-xl font-bold text-cream tracking-tight">NovaByte<span class="text-accent"> AI</span></span>
+</a>
+<div class="hidden md:flex items-center gap-10">
+<a href="#services" class="text-sm text-warmGray hover:text-cream transition-colors duration-300 tracking-wide" target="_blank">Services</a>
+<a href="#case-study" class="text-sm text-warmGray hover:text-cream transition-colors duration-300 tracking-wide" target="_blank">Case Study</a>
+<a href="#process" class="text-sm text-warmGray hover:text-cream transition-colors duration-300 tracking-wide" target="_blank">Process</a>
+<a href="#pricing" class="text-sm text-warmGray hover:text-cream transition-colors duration-300 tracking-wide" target="_blank">Pricing</a>
+<a href="#contact" class="btn-primary px-6 py-2.5 rounded-full text-sm font-semibold text-dark tracking-wide" target="_blank">Book a Call</a>
+</div>
+<button id="mobileMenuBtn" class="md:hidden text-cream"><i data-lucide="menu" class="w-6 h-6"></i></button>
+</div>
+</div>
+<div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-80 h-full bg-card z-50 p-8 md:hidden border-l border-white/[0.04]">
+<button id="closeMenu" class="absolute top-6 right-6 text-cream"><i data-lucide="x" class="w-6 h-6"></i></button>
+<div class="flex flex-col gap-8 mt-20">
+<a href="#services" class="text-lg text-warmGray hover:text-cream transition-colors" target="_blank">Services</a>
+<a href="#case-study" class="text-lg text-warmGray hover:text-cream transition-colors" target="_blank">Case Study</a>
+<a href="#process" class="text-lg text-warmGray hover:text-cream transition-colors" target="_blank">Process</a>
+<a href="#pricing" class="text-lg text-warmGray hover:text-cream transition-colors" target="_blank">Pricing</a>
+<a href="#contact" class="btn-primary px-6 py-3 rounded-full text-center font-semibold text-dark mt-6" target="_blank">Book a Call</a>
+</div>
+</div>
+</nav>
+
+<section class="relative min-h-screen flex items-center hero-grid pt-20 overflow-hidden">
+<div class="absolute inset-0 overflow-hidden">
+<div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-accent/8 rounded-full blur-[120px] animate-pulse-slow"></div>
+<div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-accent/5 rounded-full blur-[100px] animate-pulse-slow" style="animation-delay:2.5s"></div>
+</div>
+<div class="relative max-w-7xl mx-auto px-6 lg:px-8 py-24">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div class="reveal">
+<div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-accent/5 border border-accent/10 mb-8">
+<span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+<span class="text-xs text-accentLight font-medium tracking-widest uppercase">Serving India & Worldwide</span>
+</div>
+<h1 class="text-5xl sm:text-6xl lg:text-7xl font-black leading-[1.1] mb-8 tracking-tight">
+We <span class="gradient-text">Automate.</span><br>
+You <span class="text-cream">Grow.</span>
+</h1>
+<p class="text-lg text-warmGray mb-10 max-w-lg leading-relaxed font-light">
+AI-powered automation for gyms, salons, restaurants, and local businesses. WhatsApp reminders, follow-ups, and revenue recovery — all on autopilot.
+</p>
+<div class="flex flex-col sm:flex-row gap-4 mb-12">
+<a href="#contact" class="btn-primary px-8 py-4 rounded-full text-center font-semibold text-dark text-base tracking-wide" target="_blank">
+Book a Free Strategy Call
+</a>
+<a href="#case-study" class="btn-secondary px-8 py-4 rounded-full text-center font-semibold text-cream text-base flex items-center justify-center gap-2" target="_blank">
+<i data-lucide="play-circle" class="w-5 h-5 text-accent"></i>
+See How It Works
+</a>
+</div>
+<div class="flex items-center gap-8 text-sm text-warmGray/70">
+<div class="flex items-center gap-2.5">
+<div class="w-5 h-5 rounded-full bg-accent/10 flex items-center justify-center"><i data-lucide="check" class="w-3 h-3 text-accent"></i></div>
+<span>No credit card</span>
+</div>
+<div class="flex items-center gap-2.5">
+<div class="w-5 h-5 rounded-full bg-accent/10 flex items-center justify-center"><i data-lucide="check" class="w-3 h-3 text-accent"></i></div>
+<span>quick setup</span>
+</div>
+</div>
+</div>
+<div class="relative reveal stagger-2">
+<div class="relative">
+<div class="absolute -inset-6 bg-gradient-to-r from-accent/10 to-accent/5 rounded-3xl blur-2xl"></div>
+<div class="relative bg-card rounded-2xl border border-white/[0.06] overflow-hidden glow">
+<div class="flex items-center gap-3 px-5 py-4 border-b border-white/[0.04]">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-[#ff5f57]/80"></div>
+<div class="w-3 h-3 rounded-full bg-[#febc2e]/80"></div>
+<div class="w-3 h-3 rounded-full bg-[#28c840]/80"></div>
+</div>
+<span class="text-xs text-warmGray/50 ml-2 font-mono">GymFlow Dashboard</span>
+</div>
+<div class="p-7 space-y-5">
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-darker rounded-xl p-5 border border-white/[0.04]">
+<p class="text-[11px] text-warmGray/60 mb-2 uppercase tracking-wider font-medium">Total Members</p>
+<p class="text-3xl font-bold text-cream font-serif">150</p>
+</div>
+<div class="bg-darker rounded-xl p-5 border border-white/[0.04]">
+<p class="text-[11px] text-warmGray/60 mb-2 uppercase tracking-wider font-medium">Renewal Rate</p>
+<p class="text-3xl font-bold text-accent font-serif">78%</p>
+</div>
+</div>
+<div class="bg-gradient-to-r from-accent/10 to-accent/5 rounded-xl p-5 border border-accent/10">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-[11px] text-accentLight/80 mb-1 uppercase tracking-wider font-medium">Revenue Saved</p>
+<p class="text-3xl font-bold text-cream font-serif">Rs.28,000</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
+<i data-lucide="trending-up" class="w-6 h-6 text-accent"></i>
+</div>
+</div>
+</div>
+<div class="bg-darker rounded-xl p-5 border border-white/[0.04]">
+<p class="text-[11px] text-warmGray/60 mb-3 uppercase tracking-wider font-medium">Expiring This Week</p>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-sm">
+<span class="text-cream/90 font-medium">John</span>
+<span class="text-amber-500/80 text-xs font-medium">May 30</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<span class="text-cream/90 font-medium">Sarah</span>
+<span class="text-accent text-xs font-medium">Reminder Sent</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<span class="text-cream/90 font-medium">Mike</span>
+<span class="text-emerald-500/80 text-xs font-medium">Renewed</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 px-5 py-3.5 bg-emerald-500/5 rounded-xl border border-emerald-500/10">
+<div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+<span class="text-sm text-emerald-400/80 font-medium">WhatsApp Active — 12 sent today</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 text-warmGray/40">
+<span class="text-[10px] uppercase tracking-[0.2em]">Scroll</span>
+<div class="w-5 h-8 rounded-full border border-warmGray/30 flex items-start justify-center p-1.5">
+<div class="w-[2px] h-2 bg-warmGray/50 rounded-full animate-bounce"></div>
+</div>
+</div>
+</section>
+
+<section class="py-16 border-y border-white/[0.04] bg-darker">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="text-center mb-10">
+<p class="text-[10px] text-warmGray/40 uppercase tracking-[0.3em] font-medium">Trusted by business owners across India</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+<div class="reveal stagger-1">
+<p class="text-4xl font-black stat-number font-serif">50+</p>
+<p class="text-xs text-warmGray/50 mt-2 uppercase tracking-wider">Businesses</p>
+</div>
+<div class="reveal stagger-2">
+<p class="text-4xl font-black stat-number font-serif">Rs.15L+</p>
+<p class="text-xs text-warmGray/50 mt-2 uppercase tracking-wider">Revenue Recovered</p>
+</div>
+<div class="reveal stagger-3">
+<p class="text-4xl font-black stat-number font-serif">95%</p>
+<p class="text-xs text-warmGray/50 mt-2 uppercase tracking-wider">Open Rate</p>
+</div>
+<div class="reveal stagger-4">
+<p class="text-4xl font-black stat-number font-serif">24/7</p>
+<p class="text-xs text-warmGray/50 mt-2 uppercase tracking-wider">Support</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="services" class="py-28 relative">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="text-center mb-20 reveal">
+<div class="divider mx-auto mb-6"></div>
+<p class="text-[10px] text-accent uppercase tracking-[0.3em] font-semibold mb-4">Our Services</p>
+<h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-cream mb-5 tracking-tight">
+One Agency. <span class="gradient-text">Every Problem.</span>
+</h2>
+<p class="text-warmGray/70 max-w-2xl mx-auto text-lg font-light leading-relaxed">
+From membership renewals to appointment reminders — we build AI automation that runs your business while you sleep.
+</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+<div class="service-card bg-card rounded-2xl p-8 card-glow reveal stagger-1 group">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/10 to-red-500/10 border border-orange-500/10 flex items-center justify-center mb-7 group-hover:border-orange-500/30 transition-colors">
+<i data-lucide="dumbbell" class="w-5 h-5 text-orange-400/80"></i>
+</div>
+<h3 class="text-xl font-bold text-cream mb-3 tracking-tight">GymFlow</h3>
+<p class="text-warmGray/60 text-sm leading-relaxed mb-7 font-light">
+Automatic WhatsApp reminders before membership expiry. Track renewals, revenue saved, and member status in one dashboard.
+</p>
+<ul class="space-y-3 mb-8">
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+7-day expiry reminders
+</li>
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+Auto follow-up on no-reply
+</li>
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+Revenue recovery tracking
+</li>
+</ul>
+<div class="flex items-center justify-between pt-5 border-t border-white/[0.04]">
+<span class="text-xs text-warmGray/40 uppercase tracking-wider">From</span>
+<span class="text-2xl font-bold text-cream font-serif">Rs.299<span class="text-sm font-normal text-warmGray/50 font-sans">/mo</span></span>
+</div>
+</div>
+<div class="service-card bg-card rounded-2xl p-8 card-glow reveal stagger-2 group">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500/10 to-rose-500/10 border border-pink-500/10 flex items-center justify-center mb-7 group-hover:border-pink-500/30 transition-colors">
+<i data-lucide="scissors" class="w-5 h-5 text-pink-400/80"></i>
+</div>
+<h3 class="text-xl font-bold text-cream mb-3 tracking-tight">SalonFlow</h3>
+<p class="text-warmGray/60 text-sm leading-relaxed mb-7 font-light">
+Appointment reminders, rebooking nudges, and "we miss you" campaigns to bring back inactive clients automatically.
+</p>
+<ul class="space-y-3 mb-8">
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+Appointment confirmations
+</li>
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+No-show reduction
+</li>
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+Win-back campaigns
+</li>
+</ul>
+<div class="flex items-center justify-between pt-5 border-t border-white/[0.04]">
+<span class="text-xs text-warmGray/40 uppercase tracking-wider">From</span>
+<span class="text-2xl font-bold text-cream font-serif">Rs.299<span class="text-sm font-normal text-warmGray/50 font-sans">/mo</span></span>
+</div>
+</div>
+<div class="service-card bg-card rounded-2xl p-8 card-glow reveal stagger-3 group">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/10 to-yellow-500/10 border border-amber-500/10 flex items-center justify-center mb-7 group-hover:border-amber-500/30 transition-colors">
+<i data-lucide="utensils" class="w-5 h-5 text-amber-400/80"></i>
+</div>
+<h3 class="text-xl font-bold text-cream mb-3 tracking-tight">RestroFlow</h3>
+<p class="text-warmGray/60 text-sm leading-relaxed mb-7 font-light">
+Table booking confirmations, feedback collection, special offer broadcasts, and birthday wishes for your regulars.
+</p>
+<ul class="space-y-3 mb-8">
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+Booking confirmations
+</li>
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+Feedback collection
+</li>
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+Offer broadcasts
+</li>
+</ul>
+<div class="flex items-center justify-between pt-5 border-t border-white/[0.04]">
+<span class="text-xs text-warmGray/40 uppercase tracking-wider">From</span>
+<span class="text-2xl font-bold text-cream font-serif">Rs.299<span class="text-sm font-normal text-warmGray/50 font-sans">/mo</span></span>
+</div>
+</div>
+<div class="service-card bg-card rounded-2xl p-8 card-glow reveal stagger-4 group">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border border-blue-500/10 flex items-center justify-center mb-7 group-hover:border-blue-500/30 transition-colors">
+<i data-lucide="globe" class="w-5 h-5 text-blue-400/80"></i>
+</div>
+<h3 class="text-xl font-bold text-cream mb-3 tracking-tight">WebFlow</h3>
+<p class="text-warmGray/60 text-sm leading-relaxed mb-7 font-light">
+Professional websites for businesses that do not have one. Mobile-first, fast-loading, SEO-ready — built in 3 days.
+</p>
+<ul class="space-y-3 mb-8">
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+5-page professional site
+</li>
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+Mobile responsive
+</li>
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+WhatsApp contact button
+</li>
+</ul>
+<div class="flex items-center justify-between pt-5 border-t border-white/[0.04]">
+<span class="text-xs text-warmGray/40 uppercase tracking-wider">From</span>
+<span class="text-2xl font-bold text-cream font-serif">Rs.5,000<span class="text-sm font-normal text-warmGray/50 font-sans"> one-time</span></span>
+</div>
+</div>
+<div class="service-card bg-card rounded-2xl p-8 card-glow reveal stagger-5 group">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/10 to-emerald-500/10 border border-green-500/10 flex items-center justify-center mb-7 group-hover:border-green-500/30 transition-colors">
+<i data-lucide="message-circle" class="w-5 h-5 text-green-400/80"></i>
+</div>
+<h3 class="text-xl font-bold text-cream mb-3 tracking-tight">WhatsApp Marketing</h3>
+<p class="text-warmGray/60 text-sm leading-relaxed mb-7 font-light">
+Broadcast offers, announcements, and campaigns to all your customers with 95% open rates — way better than email.
+</p>
+<ul class="space-y-3 mb-8">
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+Bulk message broadcasts
+</li>
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+95% open rate guaranteed
+</li>
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+Campaign analytics
+</li>
+</ul>
+<div class="flex items-center justify-between pt-5 border-t border-white/[0.04]">
+<span class="text-xs text-warmGray/40 uppercase tracking-wider">From</span>
+<span class="text-2xl font-bold text-cream font-serif">Rs.499<span class="text-sm font-normal text-warmGray/50 font-sans">/mo</span></span>
+</div>
+</div>
+<div class="service-card bg-card rounded-2xl p-8 card-glow reveal stagger-6 group">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent/10 to-accentDark/10 border border-accent/10 flex items-center justify-center mb-7 group-hover:border-accent/30 transition-colors">
+<i data-lucide="settings" class="w-5 h-5 text-accent/80"></i>
+</div>
+<h3 class="text-xl font-bold text-cream mb-3 tracking-tight">Custom Automation</h3>
+<p class="text-warmGray/60 text-sm leading-relaxed mb-7 font-light">
+Have a unique workflow? We build custom AI automations tailored to your exact business process. No limits.
+</p>
+<ul class="space-y-3 mb-8">
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+Custom workflow design
+</li>
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+API integrations
+</li>
+<li class="check-item flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-3.5 h-3.5 text-accent/70 flex-shrink-0"></i>
+Dedicated support
+</li>
+</ul>
+<div class="flex items-center justify-between pt-5 border-t border-white/[0.04]">
+<span class="text-xs text-warmGray/40 uppercase tracking-wider">Custom Quote</span>
+<a href="#contact" class="text-accent text-sm font-semibold hover:text-accentLight transition-colors" target="_blank">Contact Us</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="case-study" class="py-28 bg-darker relative overflow-hidden">
+<div class="absolute inset-0">
+<div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-accent/3 rounded-full blur-[100px]"></div>
+</div>
+<div class="relative max-w-7xl mx-auto px-6 lg:px-8">
+<div class="text-center mb-20 reveal">
+<div class="divider mx-auto mb-6"></div>
+<p class="text-[10px] text-accent uppercase tracking-[0.3em] font-semibold mb-4">Case Study</p>
+<h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-cream mb-5 tracking-tight">
+How <span class="gradient-text">PowerGym Bhopal</span><br>Recovered Rs.28,000 in 30 Days
+</h2>
+</div>
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div class="reveal stagger-1">
+<div class="space-y-8">
+<div class="flex gap-5">
+<div class="w-11 h-11 rounded-full bg-red-500/5 border border-red-500/10 flex items-center justify-center flex-shrink-0 mt-1">
+<i data-lucide="x" class="w-4 h-4 text-red-400/70"></i>
+</div>
+<div>
+<h4 class="text-cream font-semibold mb-2 text-lg tracking-tight">The Problem</h4>
+<p class="text-warmGray/60 text-sm leading-relaxed font-light">PowerGym was losing 15-20 members every month because no one followed up before expiry. Manual tracking on Excel sheets was messy and forgotten.</p>
+</div>
+</div>
+<div class="flex gap-5">
+<div class="w-11 h-11 rounded-full bg-accent/5 border border-accent/10 flex items-center justify-center flex-shrink-0 mt-1">
+<i data-lucide="sparkles" class="w-4 h-4 text-accent/70"></i>
+</div>
+<div>
+<h4 class="text-cream font-semibold mb-2 text-lg tracking-tight">The Solution</h4>
+<p class="text-warmGray/60 text-sm leading-relaxed font-light">We set up GymFlow quickly. Automatic WhatsApp reminders 7 days, 3 days, and on the day of expiry. Zero manual work for the gym owner.</p>
+</div>
+</div>
+<div class="flex gap-5">
+<div class="w-11 h-11 rounded-full bg-emerald-500/5 border border-emerald-500/10 flex items-center justify-center flex-shrink-0 mt-1">
+<i data-lucide="trending-up" class="w-4 h-4 text-emerald-400/70"></i>
+</div>
+<div>
+<h4 class="text-cream font-semibold mb-2 text-lg tracking-tight">The Result</h4>
+<p class="text-warmGray/60 text-sm leading-relaxed font-light">Renewal rate jumped from 45% to 78% in the first month. 23 members renewed who would have otherwise left. Gym owner now pays Rs.599/month and calls it his "best investment."</p>
+</div>
+</div>
+</div>
+<div class="mt-10 flex items-center gap-5">
+<a href="https://gymflow-ebon.vercel.app/" target="_blank" class="btn-primary px-7 py-3.5 rounded-full font-semibold text-dark text-sm flex items-center gap-2.5 tracking-wide">
+<i data-lucide="external-link" class="w-4 h-4"></i>
+See Live Demo
+</a>
+<span class="text-sm text-warmGray/40">Built by NovaByte AI</span>
+</div>
+</div>
+<div class="reveal stagger-2">
+<div class="bg-card rounded-2xl border border-white/[0.06] p-9 glow">
+<h3 class="text-lg font-bold text-cream mb-8 tracking-tight font-serif">Before vs After</h3>
+<div class="space-y-8">
+<div>
+<div class="flex justify-between text-sm mb-3">
+<span class="text-warmGray/50 text-xs uppercase tracking-wider">Renewal Rate</span>
+</div>
+<div class="flex gap-5 items-center">
+<div class="flex-1">
+<div class="flex justify-between text-xs mb-2">
+<span class="text-red-400/70 font-medium">Before: 45%</span>
+<span class="text-emerald-400/70 font-medium">After: 78%</span>
+</div>
+<div class="h-2 bg-darker rounded-full overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-red-500/30 to-emerald-500/60" style="width:78%"></div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-3">
+<span class="text-warmGray/50 text-xs uppercase tracking-wider">Members Lost/Month</span>
+</div>
+<div class="flex gap-5 items-center">
+<div class="flex-1">
+<div class="flex justify-between text-xs mb-2">
+<span class="text-red-400/70 font-medium">Before: 18</span>
+<span class="text-emerald-400/70 font-medium">After: 4</span>
+</div>
+<div class="h-2 bg-darker rounded-full overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-red-500/30 to-emerald-500/60" style="width:22%"></div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-3">
+<span class="text-warmGray/50 text-xs uppercase tracking-wider">Monthly Revenue Saved</span>
+</div>
+<div class="flex gap-5 items-center">
+<div class="flex-1">
+<div class="flex justify-between text-xs mb-2">
+<span class="text-red-400/70 font-medium">Before: Rs.0</span>
+<span class="text-emerald-400/70 font-medium">After: Rs.28,000</span>
+</div>
+<div class="h-2 bg-darker rounded-full overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-red-500/30 to-emerald-500/60" style="width:85%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-6 border-t border-white/[0.04]">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-accent/5 border border-accent/10 flex items-center justify-center flex-shrink-0">
+<i data-lucide="quote" class="w-4 h-4 text-accent/60"></i>
+</div>
+<div>
+<p class="text-sm text-warmGray/70 italic leading-relaxed font-light">"I used to lose members every month. Now GymFlow reminds them automatically. Best Rs.599 I spend."</p>
+<p class="text-xs text-warmGray/40 mt-2 font-medium">— Rajesh Sharma, Owner, PowerGym Bhopal</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="process" class="py-28">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="text-center mb-20 reveal">
+<div class="divider mx-auto mb-6"></div>
+<p class="text-[10px] text-accent uppercase tracking-[0.3em] font-semibold mb-4">How It Works</p>
+<h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-cream mb-5 tracking-tight">
+Zero to <span class="gradient-text">Automated</span> in 48 Hours
+</h2>
+<p class="text-warmGray/70 max-w-2xl mx-auto text-lg font-light leading-relaxed">
+No technical knowledge needed. We handle everything. You just watch the results.
+</p>
+</div>
+<div class="grid md:grid-cols-4 gap-8">
+<div class="process-step text-center reveal stagger-1">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent/10 to-accentDark/10 border border-accent/10 flex items-center justify-center mx-auto mb-7 relative z-10">
+<span class="text-2xl font-black text-accent font-serif">1</span>
+</div>
+<h3 class="text-lg font-bold text-cream mb-3 tracking-tight">Book a Call</h3>
+<p class="text-sm text-warmGray/50 leading-relaxed font-light">15-minute free call where we understand your business and pain points.</p>
+</div>
+<div class="process-step text-center reveal stagger-2">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent/10 to-accentDark/10 border border-accent/10 flex items-center justify-center mx-auto mb-7 relative z-10">
+<span class="text-2xl font-black text-accent font-serif">2</span>
+</div>
+<h3 class="text-lg font-bold text-cream mb-3 tracking-tight">We Build It</h3>
+<p class="text-sm text-warmGray/50 leading-relaxed font-light">Our team sets up your automation, connects WhatsApp, and imports your data.</p>
+</div>
+<div class="process-step text-center reveal stagger-3">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent/10 to-accentDark/10 border border-accent/10 flex items-center justify-center mx-auto mb-7 relative z-10">
+<span class="text-2xl font-black text-accent font-serif">3</span>
+</div>
+<h3 class="text-lg font-bold text-cream mb-3 tracking-tight">You Test It</h3>
+<p class="text-sm text-warmGray/50 leading-relaxed font-light">We run a test with 5 real customers. You see the messages. You approve.</p>
+</div>
+<div class="process-step text-center reveal stagger-4">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent/10 to-accentDark/10 border border-accent/10 flex items-center justify-center mx-auto mb-7 relative z-10">
+<span class="text-2xl font-black text-accent font-serif">4</span>
+</div>
+<h3 class="text-lg font-bold text-cream mb-3 tracking-tight">Go Live</h3>
+<p class="text-sm text-warmGray/50 leading-relaxed font-light">Automation runs 24/7. You get a dashboard. We support you forever.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="pricing" class="py-28 bg-darker">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="text-center mb-20 reveal">
+<div class="divider mx-auto mb-6"></div>
+<p class="text-[10px] text-accent uppercase tracking-[0.3em] font-semibold mb-4">Pricing</p>
+<h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-cream mb-5 tracking-tight">
+Simple. <span class="gradient-text">Serious Results.</span>
+</h2>
+<p class="text-warmGray/70 max-w-2xl mx-auto text-lg font-light leading-relaxed">
+Start small. Scale as you grow. No hidden fees. Cancel anytime.
+</p>
+</div>
+<div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+<div class="pricing-card bg-card rounded-2xl p-9 border border-white/[0.04] reveal stagger-1">
+<div class="mb-8">
+<h3 class="text-xl font-bold text-cream mb-2 tracking-tight">Starter</h3>
+<p class="text-sm text-warmGray/50 font-light">Perfect for small businesses just getting started.</p>
+</div>
+<div class="mb-8">
+<span class="text-5xl font-black text-cream font-serif">Rs.299</span>
+<span class="text-warmGray/40 text-sm">/month</span>
+</div>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-4 h-4 text-accent/60 flex-shrink-0"></i>
+Up to 100 members
+</li>
+<li class="flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-4 h-4 text-accent/60 flex-shrink-0"></i>
+WhatsApp reminders
+</li>
+<li class="flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-4 h-4 text-accent/60 flex-shrink-0"></i>
+Basic dashboard
+</li>
+<li class="flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-4 h-4 text-accent/60 flex-shrink-0"></i>
+1,000 free messages/mo
+</li>
+<li class="flex items-center gap-3 text-sm text-warmGray/30">
+<i data-lucide="x" class="w-4 h-4 text-warmGray/20 flex-shrink-0"></i>
+Auto follow-ups
+</li>
+<li class="flex items-center gap-3 text-sm text-warmGray/30">
+<i data-lucide="x" class="w-4 h-4 text-warmGray/20 flex-shrink-0"></i>
+Revenue analytics
+</li>
+</ul>
+<a href="#contact" class="btn-secondary w-full py-3.5 rounded-full text-center font-semibold text-cream text-sm tracking-wide block" target="_blank">
+Get Started
+</a>
+</div>
+<div class="pricing-card pricing-popular bg-card rounded-2xl p-9 relative reveal stagger-2">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2">
+<span class="bg-gradient-to-r from-accent to-accentDark text-dark text-[10px] font-bold px-5 py-2 rounded-full uppercase tracking-wider">Most Popular</span>
+</div>
+<div class="mb-8 pt-2">
+<h3 class="text-xl font-bold text-cream mb-2 tracking-tight">Growth</h3>
+<p class="text-sm text-warmGray/50 font-light">For growing businesses ready to scale.</p>
+</div>
+<div class="mb-8">
+<span class="text-5xl font-black text-cream font-serif">Rs.599</span>
+<span class="text-warmGray/40 text-sm">/month</span>
+</div>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-4 h-4 text-accent/60 flex-shrink-0"></i>
+Up to 300 members
+</li>
+<li class="flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-4 h-4 text-accent/60 flex-shrink-0"></i>
+WhatsApp + SMS reminders
+</li>
+<li class="flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-4 h-4 text-accent/60 flex-shrink-0"></i>
+Advanced dashboard
+</li>
+<li class="flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-4 h-4 text-accent/60 flex-shrink-0"></i>
+3,000 free messages/mo
+</li>
+<li class="flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-4 h-4 text-accent/60 flex-shrink-0"></i>
+Auto follow-ups
+</li>
+<li class="flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-4 h-4 text-accent/60 flex-shrink-0"></i>
+Revenue analytics
+</li>
+</ul>
+<a href="#contact" class="btn-primary w-full py-3.5 rounded-full text-center font-semibold text-dark text-sm tracking-wide block" target="_blank">
+Get Started
+</a>
+</div>
+<div class="pricing-card bg-card rounded-2xl p-9 border border-white/[0.04] reveal stagger-3">
+<div class="mb-8">
+<h3 class="text-xl font-bold text-cream mb-2 tracking-tight">Pro</h3>
+<p class="text-sm text-warmGray/50 font-light">For established businesses that want it all.</p>
+</div>
+<div class="mb-8">
+<span class="text-5xl font-black text-cream font-serif">Rs.999</span>
+<span class="text-warmGray/40 text-sm">/month</span>
+</div>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-4 h-4 text-accent/60 flex-shrink-0"></i>
+Unlimited members
+</li>
+<li class="flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-4 h-4 text-accent/60 flex-shrink-0"></i>
+All channels (WA, SMS, Email)
+</li>
+<li class="flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-4 h-4 text-accent/60 flex-shrink-0"></i>
+White-label dashboard
+</li>
+<li class="flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-4 h-4 text-accent/60 flex-shrink-0"></i>
+10,000 free messages/mo
+</li>
+<li class="flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-4 h-4 text-accent/60 flex-shrink-0"></i>
+Priority support
+</li>
+<li class="flex items-center gap-3 text-sm text-warmGray/70">
+<i data-lucide="check" class="w-4 h-4 text-accent/60 flex-shrink-0"></i>
+Custom integrations
+</li>
+</ul>
+<a href="#contact" class="btn-secondary w-full py-3.5 rounded-full text-center font-semibold text-cream text-sm tracking-wide block" target="_blank">
+Contact Sales
+</a>
+</div>
+</div>
+<div class="mt-14 max-w-3xl mx-auto reveal">
+<div class="bg-gradient-to-r from-blue-500/5 to-cyan-500/5 rounded-2xl p-8 border border-blue-500/10">
+<div class="flex flex-col md:flex-row items-center gap-7">
+<div class="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/10 flex items-center justify-center flex-shrink-0">
+<i data-lucide="globe" class="w-7 h-7 text-blue-400/70"></i>
+</div>
+<div class="flex-1 text-center md:text-left">
+<h3 class="text-xl font-bold text-cream mb-2 tracking-tight">Website + Automation Bundle</h3>
+<p class="text-warmGray/50 text-sm mb-5 font-light">Get a professional 5-page website + GymFlow automation together. Best value for new businesses.</p>
+<div class="flex flex-col sm:flex-row items-center gap-4">
+<span class="text-3xl font-black text-cream font-serif">Rs.8,000 <span class="text-sm font-normal text-warmGray/40 font-sans">setup</span></span>
+<span class="text-warmGray/30">+</span>
+<span class="text-3xl font-black text-cream font-serif">Rs.799<span class="text-sm font-normal text-warmGray/40 font-sans">/mo</span></span>
+</div>
+</div>
+<a href="#contact" class="btn-primary px-7 py-3 rounded-full font-semibold text-dark text-sm tracking-wide whitespace-nowrap" target="_blank">
+Get Bundle
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="py-28">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="text-center mb-20 reveal">
+<div class="divider mx-auto mb-6"></div>
+<p class="text-[10px] text-accent uppercase tracking-[0.3em] font-semibold mb-4">Testimonials</p>
+<h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-cream mb-5 tracking-tight">
+Business Owners <span class="gradient-text">Love Us</span>
+</h2>
+</div>
+<div class="grid md:grid-cols-3 gap-6">
+<div class="testimonial-card bg-card rounded-2xl p-8 reveal stagger-1">
+<div class="flex items-center gap-1 mb-6">
+<i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+<i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+<i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+<i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+<i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+</div>
+<p class="text-warmGray/60 text-sm mb-8 leading-relaxed font-light">"I was losing 15 members every month. After GymFlow, my renewal rate went from 45% to 78%. The WhatsApp reminders work like magic."</p>
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-full bg-accent/5 border border-accent/10 flex items-center justify-center">
+<span class="text-accent font-bold text-sm">RS</span>
+</div>
+<div>
+<p class="text-cream font-semibold text-sm">Rajesh Sharma</p>
+<p class="text-warmGray/40 text-xs">Owner, PowerGym Bhopal</p>
+</div>
+</div>
+</div>
+<div class="testimonial-card bg-card rounded-2xl p-8 reveal stagger-2">
+<div class="flex items-center gap-1 mb-6">
+<i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+<i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+<i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+<i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+<i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+</div>
+<p class="text-warmGray/60 text-sm mb-8 leading-relaxed font-light">"SalonFlow reduced my no-shows by 60%. Clients actually reply to WhatsApp reminders. I do not have to call anyone anymore."</p>
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-full bg-pink-500/5 border border-pink-500/10 flex items-center justify-center">
+<span class="text-pink-400/70 font-bold text-sm">PK</span>
+</div>
+<div>
+<p class="text-cream font-semibold text-sm">Priya Kapoor</p>
+<p class="text-warmGray/40 text-xs">Owner, Glamour Salon, Indore</p>
+</div>
+</div>
+</div>
+<div class="testimonial-card bg-card rounded-2xl p-8 reveal stagger-3">
+<div class="flex items-center gap-1 mb-6">
+<i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+<i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+<i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+<i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+<i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+</div>
+<p class="text-warmGray/60 text-sm mb-8 leading-relaxed font-light">"They built my restaurant website in 2 days and set up booking confirmations on WhatsApp. My customers love it. Professional team."</p>
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-full bg-amber-500/5 border border-amber-500/10 flex items-center justify-center">
+<span class="text-amber-400/70 font-bold text-sm">AM</span>
+</div>
+<div>
+<p class="text-cream font-semibold text-sm">Amit Malhotra</p>
+<p class="text-warmGray/40 text-xs">Owner, Spice Hub, Nagpur</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="py-28 bg-darker">
+<div class="max-w-3xl mx-auto px-6 lg:px-8">
+<div class="text-center mb-20 reveal">
+<div class="divider mx-auto mb-6"></div>
+<p class="text-[10px] text-accent uppercase tracking-[0.3em] font-semibold mb-4">FAQ</p>
+<h2 class="text-4xl sm:text-5xl font-bold text-cream mb-5 tracking-tight">
+Questions? <span class="gradient-text">Answered.</span>
+</h2>
+</div>
+<div class="space-y-4">
+<div class="faq-item bg-card rounded-xl border border-white/[0.04] overflow-hidden reveal stagger-1">
+<button class="faq-toggle w-full flex items-center justify-between p-7 text-left" onclick="toggleFaq(this)">
+<span class="font-semibold text-cream text-sm tracking-wide">Do I need technical knowledge to use this?</span>
+<i data-lucide="chevron-down" class="w-4 h-4 text-warmGray/40 faq-icon transition-transform duration-300"></i>
+</button>
+<div class="faq-content hidden px-7 pb-7">
+<p class="text-warmGray/50 text-sm leading-relaxed font-light">Absolutely not. We handle all the technical setup. You get a simple dashboard where you just add members and click "Mark as Renewed." That is it.</p>
+</div>
+</div>
+<div class="faq-item bg-card rounded-xl border border-white/[0.04] overflow-hidden reveal stagger-2">
+<button class="faq-toggle w-full flex items-center justify-between p-7 text-left" onclick="toggleFaq(this)">
+<span class="font-semibold text-cream text-sm tracking-wide">How long does setup take?</span>
+<i data-lucide="chevron-down" class="w-4 h-4 text-warmGray/40 faq-icon transition-transform duration-300"></i>
+</button>
+<div class="faq-content hidden px-7 pb-7">
+<p class="text-warmGray/50 text-sm leading-relaxed font-light">within a week of approval. We connect your WhatsApp, import your member list, and configure the reminders. You start seeing results within a week.</p>
+</div>
+</div>
+<div class="faq-item bg-card rounded-xl border border-white/[0.04] overflow-hidden reveal stagger-3">
+<button class="faq-toggle w-full flex items-center justify-between p-7 text-left" onclick="toggleFaq(this)">
+<span class="font-semibold text-cream text-sm tracking-wide">What if I exceed the free WhatsApp message limit?</span>
+<i data-lucide="chevron-down" class="w-4 h-4 text-warmGray/40 faq-icon transition-transform duration-300"></i>
+</button>
+<div class="faq-content hidden px-7 pb-7">
+<p class="text-warmGray/50 text-sm leading-relaxed font-light">Extra messages cost about Rs.0.04 per message — very cheap. For most small gyms, 1,000 messages per month are more than enough. We monitor usage and alert you before you hit the limit.</p>
+</div>
+</div>
+<div class="faq-item bg-card rounded-xl border border-white/[0.04] overflow-hidden reveal stagger-4">
+<button class="faq-toggle w-full flex items-center justify-between p-7 text-left" onclick="toggleFaq(this)">
+<span class="font-semibold text-cream text-sm tracking-wide">Can I cancel anytime?</span>
+<i data-lucide="chevron-down" class="w-4 h-4 text-warmGray/40 faq-icon transition-transform duration-300"></i>
+</button>
+<div class="faq-content hidden px-7 pb-7">
+<p class="text-warmGray/50 text-sm leading-relaxed font-light">Yes. No contracts, no cancellation fees. If you are not happy, you can stop anytime. But honestly, once you see the renewal rate go up, you will not want to.</p>
+</div>
+</div>
+<div class="faq-item bg-card rounded-xl border border-white/[0.04] overflow-hidden reveal stagger-5">
+<button class="faq-toggle w-full flex items-center justify-between p-7 text-left" onclick="toggleFaq(this)">
+<span class="font-semibold text-cream text-sm tracking-wide">Do you support Hindi messages?</span>
+<i data-lucide="chevron-down" class="w-4 h-4 text-warmGray/40 faq-icon transition-transform duration-300"></i>
+</button>
+<div class="faq-content hidden px-7 pb-7">
+<p class="text-warmGray/50 text-sm leading-relaxed font-light">Yes! We support Hindi, English, and Hinglish. You can choose the language that your customers prefer. We can even auto-detect based on their previous replies.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="py-28 relative overflow-hidden">
+<div class="absolute inset-0">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-accent/4 rounded-full blur-[150px]"></div>
+</div>
+<div class="relative max-w-4xl mx-auto px-6 lg:px-8 text-center reveal">
+<h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-cream mb-8 tracking-tight">
+Ready to Stop Losing<br><span class="gradient-text">Customers Forever?</span>
+</h2>
+<p class="text-warmGray/60 text-lg mb-12 max-w-2xl mx-auto font-light leading-relaxed">
+Book a free 15-minute strategy call. We will show you exactly how much revenue you are losing every month — and how to recover it.
+</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center mb-14">
+<a href="https://wa.me/9179508835?text=Hi%20NovaByte%20AI%2C%20I%20want%20to%20book%20a%20free%20strategy%20call%20for%20my%20business." target="_blank" class="btn-primary px-9 py-4 rounded-full font-semibold text-dark text-base flex items-center justify-center gap-3 tracking-wide">
+<i data-lucide="message-circle" class="w-5 h-5"></i>
+WhatsApp Us Now
+</a>
+<a href="tel:+9179508835" class="btn-secondary px-9 py-4 rounded-full font-semibold text-cream text-base flex items-center justify-center gap-3 tracking-wide">
+<i data-lucide="phone" class="w-5 h-5 text-accent"></i>
+Call: +91 91795 08835
+</a>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-8 text-sm text-warmGray/40">
+<div class="flex items-center gap-2.5">
+<div class="w-5 h-5 rounded-full bg-accent/10 flex items-center justify-center"><i data-lucide="check" class="w-3 h-3 text-accent"></i></div>
+<span>Free 15-min call</span>
+</div>
+<div class="flex items-center gap-2.5">
+<div class="w-5 h-5 rounded-full bg-accent/10 flex items-center justify-center"><i data-lucide="check" class="w-3 h-3 text-accent"></i></div>
+<span>No commitment</span>
+</div>
+<div class="flex items-center gap-2.5">
+<div class="w-5 h-5 rounded-full bg-accent/10 flex items-center justify-center"><i data-lucide="check" class="w-3 h-3 text-accent"></i></div>
+<span>Custom strategy</span>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="py-16 border-t border-white/[0.04] bg-darker">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="grid md:grid-cols-4 gap-12 mb-16">
+<div class="md:col-span-2">
+<a href="#" class="flex items-center gap-3 mb-6" target="_blank">
+<div class="w-9 h-9 rounded-lg bg-gradient-to-br from-accent to-accentDark flex items-center justify-center overflow-hidden">
+<svg viewBox="0 0 40 40" class="w-6 h-6" fill="none">
+<path d="M12 8v24h4V14l8 18h4V8h-4v18L16 8h-4z" fill="#0c0c0e"/>
+</svg>
+</div>
+<span class="text-xl font-bold text-cream tracking-tight">NovaByte<span class="text-accent"> AI</span></span>
+</a>
+<p class="text-warmGray/40 text-sm max-w-sm leading-relaxed font-light">
+AI-powered automation agency for gyms, salons, restaurants, and local businesses across India. We automate. You grow.
+</p>
+</div>
+<div>
+<h4 class="text-cream font-semibold mb-6 text-sm uppercase tracking-wider">Services</h4>
+<ul class="space-y-3">
+<li><a href="#services" class="text-warmGray/40 text-sm hover:text-cream transition-colors duration-300 font-light" target="_blank">GymFlow</a></li>
+<li><a href="#services" class="text-warmGray/40 text-sm hover:text-cream transition-colors duration-300 font-light" target="_blank">SalonFlow</a></li>
+<li><a href="#services" class="text-warmGray/40 text-sm hover:text-cream transition-colors duration-300 font-light" target="_blank">RestroFlow</a></li>
+<li><a href="#services" class="text-warmGray/40 text-sm hover:text-cream transition-colors duration-300 font-light" target="_blank">WebFlow</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-cream font-semibold mb-6 text-sm uppercase tracking-wider">Contact</h4>
+<ul class="space-y-3">
+<li><a href="https://wa.me/9179508835" target="_blank" class="text-warmGray/40 text-sm hover:text-cream transition-colors duration-300 font-light flex items-center gap-2.5"><i data-lucide="message-circle" class="w-3.5 h-3.5 text-accent/60"></i>WhatsApp</a></li>
+<li><a href="tel:+9179508835" class="text-warmGray/40 text-sm hover:text-cream transition-colors duration-300 font-light flex items-center gap-2.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-accent/60"></i>+91 91795 08835</a></li>
+<li><span class="text-warmGray/40 text-sm font-light flex items-center gap-2.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-accent/60"></i>Bhopal, India</span></li>
+</ul>
+</div>
+</div>
+<div class="pt-10 border-t border-white/[0.04] flex flex-col md:flex-row items-center justify-between gap-6">
+<p class="text-warmGray/30 text-xs tracking-wider">2026 NovaByte AI. All rights reserved.</p>
+<div class="flex items-center gap-5">
+<a href="#" class="text-warmGray/30 hover:text-accent transition-colors duration-300" target="_blank"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+<a href="#" class="text-warmGray/30 hover:text-accent transition-colors duration-300" target="_blank"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+<a href="#" class="text-warmGray/30 hover:text-accent transition-colors duration-300" target="_blank"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+</div>
+</div>
+</div>
+</footer>
+
+<script>
+lucide.createIcons();
+const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('active')}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const mobileMenuBtn=document.getElementById('mobileMenuBtn');
+const closeMenu=document.getElementById('closeMenu');
+const mobileMenu=document.getElementById('mobileMenu');
+mobileMenuBtn.addEventListener('click',()=>mobileMenu.classList.add('open'));
+closeMenu.addEventListener('click',()=>mobileMenu.classList.remove('open'));
+document.querySelectorAll('#mobileMenu a').forEach(link=>link.addEventListener('click',()=>mobileMenu.classList.remove('open')));
+function toggleFaq(btn){
+const content=btn.nextElementSibling;
+const icon=btn.querySelector('.faq-icon');
+content.classList.toggle('hidden');
+icon.style.transform=content.classList.contains('hidden')?'rotate(0deg)':'rotate(180deg)';
+}
+</script>
+</body>
+</html>
